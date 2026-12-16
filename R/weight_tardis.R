@@ -6,14 +6,14 @@
 #'
 #' @param tardis `tardis`. The output of `build_tardis()`.
 #' @param name `character`. The name for weighting scheme to be generated.
-#' The names `"cell"`, `"type"`, `"layer"`, `"bearing"`, `"hdist"`, `"vdist"`
-#' and `"gdist"` are reserved for internal use.
+#' The names `"cell"`, `"type"`, `"layer"`, `"bearing"`, `"hdist"` and `"vdist"`
+#' are reserved for internal use.
 #' @param vars `list`. A named list of `geoglist` objects, each recording an
 #' alternative geographic property of the landscape represented in `tardis`. As
 #' such, these must bear the same resolution, extent, number of layers and layer
 #' order as the `geoglist` used to create `tardis`. The list names `"cell"`,
-#' `"type"`, `"layer"`, `"bearing"`, `"hdist"`, `"vdist"` and `"gdist"` are
-#' reserved for internal use.
+#' `"type"`, `"layer"`, `"bearing"`, `"hdist"` and `"vdist"` are reserved for
+#' internal use.
 #' @param wfun `function(origin, dest)` A function to calculate the
 #' cost of traversal for the edges in each graph layer. See @details for the
 #' required function signature.
@@ -34,12 +34,11 @@
 #' and destination cells comprising the edges in a graph layer: the cell ID
 #' (`$cell`), the type of edge it forms (`$type`), its time layer (`$layer`),
 #' the bearing (`$bearing`) and horizontal distance to its partner cell in
-#' degrees and metresrespectively, the vertical distance (`$vdist`) to its
-#' partner cell in metres, and the total geographic distance (`$gdist`) based on
-#' those horizontal and vertical values. Horizontal distance will be the same in
-#' `origin` and `dest`, but the vertical distance will be positive or negative
-#' depending on whether elevation is gained or lost along an edge. If `vars` is
-#' supplied, then subsequent columns in `origin` and `dest` record the cell
+#' degrees and metresrespectively and the vertical distance (`$vdist`) to its
+#' partner cell in metres. Horizontal distance will be the same in `origin` and
+#' `dest`, but the vertical distance will be positive or negative depending on
+#' whether elevation is gained or lost along an edge. If `vars` is supplied
+#' then subsequent columns in `origin` and `dest` record the cell
 #' characteristics in each `geoglist` in `vars`.
 #'
 #' The core of the weighting function can have as many steps as the

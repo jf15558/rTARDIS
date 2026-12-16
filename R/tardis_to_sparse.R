@@ -103,12 +103,6 @@ tardis_to_sparse <- function(tardis, weights = "gdist", layer = 1, time = NULL,
   if (!inherits(tardis, "tardis")) {
     stop("Supply tardis as the output of create_tardis")
   }
-  if(!is.null(tardis$tdat)) {
-    if(length(tardis$tdat) != 2) {
-      stop("Only single-layer tardis objects can be converted to sparse. Use slice_tardis() to subset first")
-    }
-  }
-
   if(!is.atomic(weights) | length(weights) != 1) {
     stop("weights should only contain one element")
   }
