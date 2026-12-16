@@ -156,7 +156,7 @@ tardis_to_sparse <- function(tardis, weights = "gdist", layer = 1, time = NULL,
     if(!is.numeric(layer) | length(layer) > 1) {
       stop("layer must be a single integer")
     }
-    if(any(is.na(layer))) {
+    if(any(is.na(layer))) {F
       stop("layer cannot contain NA values")
     }
     if(any(layer < 0) | any(layer %% 1 != 0)) {
@@ -193,7 +193,7 @@ tardis_to_sparse <- function(tardis, weights = "gdist", layer = 1, time = NULL,
                         x = tardis$tgraph$data$dist)
   } else {
 
-    if(jump.diff) {
+    if(!jump.diff) {
 
       # matrix as conductance rather than resistance
       mat <- sparseMatrix(i = tardis$tgraph$data$from + 1,
