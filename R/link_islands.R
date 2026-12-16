@@ -67,11 +67,11 @@
 
 link_islands <- function(geog, klink = NULL, replace = FALSE, verbose = TRUE) {
 
-  geog = cretaceous()[[1]]
-  geog = rast_to_geoglist(geog, mask = classify(geog, matrix(c(-Inf, 0, NA, 0, Inf, 1), byrow = T, ncol = 3)))
-  klink = 1
-  verbose = T
-  replace = F
+  #geog = cretaceous()[[1]]
+  #geog = rast_to_geoglist(geog, mask = classify(geog, matrix(c(-Inf, 0, NA, 0, Inf, 1), byrow = T, ncol = 3)))
+  #klink = 1
+  #verbose = T
+  #replace = F
 
   if(!exists("geog")) {
     stop("Supply geog as a geoglist from rast_to_geoglist()")
