@@ -42,6 +42,7 @@
 #' @importFrom graphics plot.new
 #' @importFrom graphics axis
 #' @importFrom graphics axTicks
+#' @importFrom graphics par
 #' @export
 #'
 #' @examples

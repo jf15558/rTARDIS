@@ -67,10 +67,11 @@
 
 link_islands <- function(geog, klink = NULL, replace = FALSE, verbose = TRUE) {
 
-  # geog = geog
-  # klink = 1
-  # verbose = T
-  # replace = F
+  geog = cretaceous()[[1]]
+  geog = rast_to_geoglist(geog, mask = classify(geog, matrix(c(-Inf, 0, NA, 0, Inf, 1), byrow = T, ncol = 3)))
+  klink = 1
+  verbose = T
+  replace = F
 
   if(!exists("geog")) {
     stop("Supply geog as a geoglist from rast_to_geoglist()")
@@ -131,12 +132,12 @@ link_islands <- function(geog, klink = NULL, replace = FALSE, verbose = TRUE) {
       vv <- crop(vv, poly)
 
       if(FALSE) {
-        ######## SPHERICAL METHOD (NOT IMPLEMENTED) ########
+        # ######## SPHERICAL METHOD (NOT IMPLEMENTED) ########
         #
         # library(sphereTessellation) # removed from CRAN, manual installation needed, possibly unreliable
         # pts <- as.points(poly)
         #
-        # #pt <- icosa::PolToCar(geom(pts)[,3:4]) # convert from lon-lat to Cartesian
+        # # convert from lon-lat to Cartesian
         # xlat = geom(pts)[,4] * pi/180
         # xlon = geom(pts)[,3] * pi/180
         # x = cos(xlat) * cos(xlon)
@@ -145,33 +146,23 @@ link_islands <- function(geog, klink = NULL, replace = FALSE, verbose = TRUE) {
         # outvec = c(x, y, z)
         # pt <- matrix(outvec/sqrt(sum(outvec^2)), ncol = 3)
         #
-        # #vor <- VoronoiOnSphere(pt, radius = 6371.007)
-        # vor <- VoronoiOnSphere(unique(pt)) # spherical voronoi, then get cell coordinates
-        # vor <- lapply(vor, `[[`, "cell")
-        #
-        # #vor <- lapply(vor, function(x) {icosa::CarToPol(t(x))[,1:2]}) # convert from Cartesian to lon-lat
-        # vor <- lapply(vor, function(x) {
-        #   xyz <- t(x)
-        #   x = xyz[,1]
-        #   y = xyz[,2]
-        #   z = xyz[,3]
+        # # spherical voronoi
+        # vor <- VoronoiOnSphere(unique(pt))
+        # vor <- do.call(rbind, lapply(1:length(vor), function(x) {
+        #   z = vor[[x]]$cell[3,]
+        #   y = vor[[x]]$cell[2,]
+        #   x2 = vor[[x]]$cell[1,]
         #   latitude = 180 * asin(z)/pi
-        #   longitude = 180 * atan2(y, x)/pi
-        #   cbind(longitude, latitude)
-        # })
+        #   longitude = 180 * atan2(y, x2)/pi
+        #   cbind(x, 1, longitude, latitude, 0)
+        # }))
+        # vor2 <- vect(vor, type = "polygon", crs = "+proj=lonlat")
+        # vor2 <- makeValid(vect(st_wrap_dateline(st_make_valid(st_as_sf(vor2)),
+        #                        options = c("WRAPDATELINE=YES", "DATELINEOFFSET=180"))))
+        # vor2$patches <- rep(pts$patches, times = pts$agg_n)
+        # vor2 <- aggregate(vor2, by = "patches")
         #
-        # vor <- lapply(vor, function(x) {x[c(1:nrow(x), 1),]})
-        # vor <- lapply(vor, function(x) {st_polygon(list(x))})
-        # vor <- st_sfc(vor, crs = "+proj=lonlat")
-        # vor2 <- data.frame(patches = pts$patches)
-        # st_geometry(vor2) <- vor
-        # vor2 <- st_wrap_dateline(vor2, options = c("WRAPDATELINE=YES", "DATELINEOFFSET=180"))
-        # vor3 <- vect(vor2)
-        # vor3 <- makeValid(vor3)
-        # vor3 <- erase(vor3, poly)
-        # vv <- vor3[which(tapply(geom(vor3)[,2], geom(vor3)[,1], function(x) {length(unique(x))}) == 1)]
-        #
-        ##################################
+        # ##################################
       }
 
       vv <- aggregate(vv, by = "patches")

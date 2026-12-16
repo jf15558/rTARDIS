@@ -4,38 +4,39 @@
 \alias{slice_tardis}
 \title{slice_tardis}
 \usage{
-slice_tardis(tardis, times = NULL, layers = NULL, adjust.id = TRUE)
+slice_tardis(tardis, layer = 1, time = NULL, adjust.id = TRUE)
 }
 \arguments{
 \item{tardis}{\code{tardis}. The output of \code{build_tardis()}.}
 
-\item{times}{\code{numeric}. A single positive number giving the age of the layer
-to subset from \code{tardis}, or vector of two positive numbers denoting layer
-age range to subset. One of \code{times} or \code{layers} must be specified.}
-
-\item{layers}{\code{numeric}. A single positive integer giving the layer to subset
+\item{layer}{\code{numeric}. A single positive integer giving the layer to subset
 from \code{tardis} or a vector of two positive integers denoting the layer range
-to subset. One of \code{times} or \code{layers} must be specified.}
+to subset. By default, the first layer is selected. One of \code{time} or
+\code{layer} must be specified.}
+
+\item{time}{\code{numeric}. A single positive number giving the age of the layer
+to subset from \code{tardis}, or vector of two positive numbers denoting layer
+age range to subset. One of \code{time} or \code{layer} must be specified.}
 
 \item{adjust.id}{\code{logical}. Should cell IDs be adjusted so that they correspond
 to the new layer numbering of the subsetted \code{tardis} object? Defaults to
 \code{TRUE}. Otherwise, this argument may be useful when working with single
-layers from a \code{tardis} object, but where retaining original spatiotemporal
+layer from a \code{tardis} object, but where retaining original spatiotemporal
 indexing is desirable.}
 }
 \value{
-A \code{tardis} graph of the requested subset of layers.
+A \code{tardis} graph of the requested subset of layer.
 }
 \description{
-Subset a tardis graph to a contiguous range of layers. Unlike with
+Subset a tardis graph to a contiguous range of layer. Unlike with
 \code{slice_geoglist()}, the range must be contiguous to retain full temporal
-connectivity between layers.
+connectivity between layer.
 }
 \details{
 This function was developed for instances where successive analyses do not
 require the entire \code{tardis} graph, in which case it is more efficient to
 weight and analyse subsets, rather than operate on the entire graph or create
-subsets from scratch. Note that layers are counted in decreasing age order,
+subsets from scratch. Note that layer are counted in decreasing age order,
 so the oldest time layer will be 1 and so forth.
 
 When adjusting cell IDs (default behaviour), all cells in the first selected
@@ -51,10 +52,10 @@ gal <- galapagos()
 gal_m <- classify(gal, matrix(c(-Inf, 0, NA, 0, Inf, 1), ncol = 3,
                   byrow = TRUE), right = FALSE)
 
-rasts <- rast_to_geoglist(gal[[1:2]], gal_m[[1:2]], times = c(2.25, 2, 1.75))
+rasts <- rast_to_geoglist(gal[[1:2]], gal_m[[1:2]], time = c(2.25, 2, 1.75))
 rtd <- build_tardis(rasts)
 
-gts <- slice_tardis(rtd, times = c(2.2, 1.8))
-gts <- slice_tardis(rtd, layers = 2)
+gts <- slice_tardis(rtd, time = c(2.2, 1.8))
+gts <- slice_tardis(rtd, layer = 2)
 }
 }

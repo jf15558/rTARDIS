@@ -58,7 +58,8 @@ importFrom(geosphere,
 importFrom(graphics,
   axTicks,
   axis,
-  par
+  par,
+  plot.new
 )
 importFrom(h3jsr,cell_to_point)
 importFrom(h3r,

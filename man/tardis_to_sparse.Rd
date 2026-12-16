@@ -7,31 +7,46 @@
 tardis_to_sparse(
   tardis,
   weights = "gdist",
+  layer = 1,
+  time = NULL,
+  adjust.id = TRUE,
   mode = "adjacency",
-  raw.weight = TRUE,
+  jump.diff = FALSE,
   jump.dir = "auto"
 )
 }
 \arguments{
-\item{tardis}{\code{tardis}. The output of \code{build_tardis()}. This can only contain
-a single time slice, so you may need to use \code{slice_tardis()} first.}
+\item{tardis}{\code{tardis}. The output of \code{build_tardis()}.}
 
 \item{weights}{\code{character}. The name of the weighting scheme in \code{tardis} to
 use for distance calculation. By default these are true geographic distances
 (\code{"gdist"}). Alternatively, the name of another weighting scheme added to
 \code{tardis} using \code{weight_tardis()}.}
 
+\item{layer}{\code{numeric}. A single positive integer giving the layer to subset
+from \code{tardis} Defaults to the first layer. One of \code{time} or \code{layer} must be
+specified.}
+
+\item{time}{\code{numeric}. A single positive number giving the age of the layer
+to subset from \code{tardis}.}
+
+\item{adjust.id}{\code{logical}. Should cell IDs be adjusted so that they correspond
+to the new layer numbering of the subsetted \code{tardis} object? Defaults to
+\code{TRUE}. Otherwise, this argument may be useful when working with single
+layer from a \code{tardis} object, but where retaining original spatiotemporal
+indexing is desirable.}
+
 \item{mode}{\code{character}. One of \code{"adjacency"} or \code{"transition"}.}
 
-\item{raw.weight}{\code{logical}. If creating a transition matrix, should island
-link probabilities be calculated from their raw weights (default) or instead
-adjusted to approximate a jump-diffusion process (see details).}
+\item{jump.diff}{\code{logical}. If creating a transition matrix, should island
+link probabilities be calculated directly from their weights (default) or
+instead adjusted to approximate a jump-diffusion process (see details).}
 
 \item{jump.dir}{\code{numeric} or \code{"auto"}. The stepwise cardinality if
 approximating jump-diffusion probabilities. By default \code{"auto"}, in which
 case the cardinality is selected based on the \code{tardis} landscape type.
 Otherwise a suitable integer. Only relevant when \verb{mode = "transition} and
-\code{raw.weight = F} (see details for guidance).}
+\code{jump.diff = T} (see details for guidance).}
 }
 \value{
 \code{matrix} A \code{Matrix::sparseMatrix} adjacency or transition probability
@@ -59,7 +74,7 @@ higher probabilities for that single jump due to stepwise multiplication of
 probabilities along alternative routes through unmasked space. This can be
 accounted for by setting \code{jump = T}. Instead of using the proportional weight
 directly, that weight is instead expressed as a multiple of the mean weights
-for non-jump links from the focal cell (e.g., a link is 8.3 times the mean
+for non-jump links from the focal cell (e.g., a link is 8.3 time the mean
 non-link weight). A naive transition probability is then raised to the power
 of this multiplier (m). By default this transition probability is selected
 based on the structure of \code{tardis}. For a \code{tardis} built from a rectangular

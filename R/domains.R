@@ -59,7 +59,9 @@ domains <- function(geog) {
   }
 
   vors <- lapply(bounds, function(x) {
-    vv <- voronoi(x, bnd = x)
+
+    vv <- makeValid(voronoi(x))
+    vv <- crop(vv, x)
     aggregate(vv, by = "patches")
   })
   return(svc(vors))
